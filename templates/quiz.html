@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
+
+        .box {
+            width: 60%;
+            margin: auto;
+            margin-top: 50px;
+            background: #222;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .opt {
+            background: #333;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    {% if done %}
+        <h2>Quiz Completed 🎉</h2>
+        <h3>Score: {{ score }}/{{ total }}</h3>
+        <a href="/">Back</a>
+
+    {% else %}
+
+        <h3>Question {{ index+1 }} / {{ total }}</h3>
+        <h2>{{ question }}</h2>
+
+        <form method="POST" action="/answer">
+            {% for opt in options %}
+                <button class="opt" name="option" value="{{ opt }}">{{ opt }}</button>
+            {% endfor %}
+        </form>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
